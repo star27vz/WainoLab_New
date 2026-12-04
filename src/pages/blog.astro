@@ -1,0 +1,324 @@
+---
+import { Image } from "astro:assets";
+import Layout from "../layouts/Layout.astro";
+
+import roadmap from "../assets/images/roadmapea.jpg";
+import desbalanceo from "../assets/images/desbalanceo.jpg";
+import becas from "../assets/images/becas.jpg";
+import pensamiento from "../assets/images/pensamiento.jpg";
+import obsidian from "../assets/images/obsidian.jpg";
+
+const posts = [
+  {
+    title: "Roadmap para convertirte en Data Engineer",
+    excerpt:
+      "Convertirse en Data Engineer no consiste en acumular herramientas. Se trata de aprender a diseñar sistemas capaces de almacenar, procesar y entregar datos confiables a escala.",
+    date: "15/07/2026",
+    category: "Data Engineering",
+    image: roadmap,
+    url: "https://www.linkedin.com/feed/update/urn:li:activity:7483198052258729985",
+  },
+  {
+    title: "¿Tu modelo realmente aprende... o solo memoriza la clase mayoritaria?",
+    excerpt:
+      "Un dataset desbalanceado puede hacer que un modelo alcance 95% de accuracy y aun así falle en los casos que realmente importan. Antes de entrenar, analiza la distribución de clases y considera técnicas como SMOTE, Oversampling, Undersampling o Class Weights.",
+    date: "14/07/2026",
+    category: "Machine Learning",
+    image: desbalanceo,
+    url: "https://www.linkedin.com/feed/update/urn:li:activity:7482784742182932480",
+  },
+  {
+    title: "WainoLab anuncia a los ganadores de sus becas DataCamp",
+    excerpt:
+      "10 estudiantes obtuvieron seis meses de acceso completo a DataCamp como parte de una iniciativa de WainoLab para impulsar el aprendizaje en ciencia de datos, análisis y programación.",
+    date: "11/07/2026",
+    category: "WainoLab",
+    image: becas,
+    url: "https://www.linkedin.com/feed/update/urn:li:activity:7481558085841522688",
+  },
+  {
+    title: "Pensamiento computacional: mucho más que programar",
+    excerpt:
+      "Descomposición, reconocimiento de patrones, abstracción y pensamiento algorítmico son habilidades que ayudan a resolver problemas complejos dentro y fuera de la tecnología.",
+    date: "09/07/2026",
+    category: "Educación",
+    image: pensamiento,
+    url: "https://www.linkedin.com/feed/update/urn:li:activity:7481050952838389760",
+  },
+  {
+    title: "Claude + Obsidian: construyendo un segundo cerebro",
+    excerpt:
+      "La combinación de IA y gestión del conocimiento permite convertir información dispersa en conocimiento conectado y útil para pensar, decidir y crear mejor.",
+    date: "30/06/2026",
+    category: "IA & Productividad",
+    image: obsidian,
+    url: "https://www.linkedin.com/feed/update/urn:li:activity:7477795210731716608",
+  },
+];
+
+const [featured, ...rest] = posts;
+---
+
+<Layout
+  title="Blog | WainoLab"
+  description="Blog de WainoLab. Tecnología, inteligencia artificial, datos, innovación, educación y productividad."
+>
+  <section class="dark-bg page-hero">
+    <div class="container">
+      <span class="badge fade-up">WainoLab · Blog</span>
+      <h1 class="fade-up" style="--delay:.08s">Ideas que <span>transforman.</span></h1>
+      <p class="fade-up" style="--delay:.16s">
+        Tecnología, datos e inteligencia artificial explicados desde una perspectiva práctica,
+        estratégica y aplicada.
+      </p>
+    </div>
+  </section>
+
+  <section class="section section--surface">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <span class="eyebrow">Publicaciones</span>
+        <h2>Tecnología con <span class="gradient-text">propósito.</span></h2>
+        <p>Ideas, tendencias y aprendizajes sobre los temas que están transformando la forma de trabajar y tomar decisiones.</p>
+      </div>
+
+      <article class="featured" data-reveal>
+        <a href={featured.url} target="_blank" rel="noopener noreferrer" class="featured-media" tabindex="-1" aria-hidden="true">
+          <Image src={featured.image} alt="" width={900} height={640} loading="eager" />
+          <span class="flag">Destacado</span>
+        </a>
+        <div class="featured-body">
+          <div class="meta"><span class="cat">{featured.category}</span><time>{featured.date}</time></div>
+          <h3><a href={featured.url} target="_blank" rel="noopener noreferrer">{featured.title}</a></h3>
+          <p>{featured.excerpt}</p>
+          <a href={featured.url} target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+            Leer publicación
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round" /></svg>
+          </a>
+        </div>
+      </article>
+
+      <div class="grid">
+        {rest.map((post, i) => (
+          <article class="card" data-reveal style={`--delay:${(i % 2) * 0.1}s`}>
+            <a href={post.url} target="_blank" rel="noopener noreferrer" class="card-media" tabindex="-1" aria-hidden="true">
+              <Image src={post.image} alt="" width={720} height={420} loading="lazy" />
+            </a>
+            <div class="card-body">
+              <div class="meta"><span class="cat">{post.category}</span><time>{post.date}</time></div>
+              <h3><a href={post.url} target="_blank" rel="noopener noreferrer">{post.title}</a></h3>
+              <p>{post.excerpt}</p>
+              <span class="more">Leer más <span aria-hidden="true">→</span></span>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section cta-wrap">
+    <div class="container">
+      <div class="cta dark-bg" data-reveal>
+        <span class="eyebrow">WainoLab · Knowledge</span>
+        <h2>El conocimiento <span>se comparte.</span></h2>
+        <p>Exploramos tecnología, datos e inteligencia artificial para convertir información en conocimiento que genere valor.</p>
+        <a href="https://www.linkedin.com/company/wainolab/" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+          Seguir en LinkedIn
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round" /></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .featured {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    overflow: hidden;
+    margin-bottom: 32px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    background: var(--white);
+    box-shadow: var(--shadow);
+  }
+
+  .featured-media,
+  .card-media {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    background: var(--navy-2);
+  }
+
+  .featured-media img,
+  .card-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.9s var(--ease);
+  }
+
+  .featured:hover .featured-media img,
+  .card:hover .card-media img {
+    transform: scale(1.05);
+  }
+
+  .flag {
+    position: absolute;
+    top: 18px;
+    left: 18px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    color: #fff;
+    background: var(--gradient);
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .featured-body {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    padding: clamp(28px, 4vw, 52px);
+  }
+
+  .meta {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+    font-size: 0.78rem;
+  }
+
+  .cat {
+    color: var(--blue);
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .meta time {
+    color: var(--muted);
+  }
+
+  .meta time::before {
+    content: "•";
+    margin-right: 12px;
+    color: var(--line);
+  }
+
+  .featured h3 {
+    margin-bottom: 14px;
+    font-size: clamp(1.6rem, 3vw, 2.2rem);
+  }
+
+  .featured p {
+    margin-bottom: 28px;
+    color: var(--muted);
+  }
+
+  h3 a {
+    text-decoration: none;
+    transition: color 0.25s;
+  }
+
+  h3 a:hover {
+    color: var(--blue);
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 28px;
+  }
+
+  .card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--white);
+    transition: transform 0.45s var(--ease), box-shadow 0.45s var(--ease), opacity 0.8s var(--ease);
+  }
+
+  .card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow);
+  }
+
+  .card-media {
+    aspect-ratio: 16 / 8.5;
+  }
+
+  .card-body {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 26px 26px 28px;
+  }
+
+  .card h3 {
+    margin-bottom: 10px;
+    font-size: 1.25rem;
+    letter-spacing: -0.02em;
+  }
+
+  /* Toda la tarjeta es clicable */
+  .card h3 a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+
+  .card p {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    margin-bottom: 20px;
+    color: var(--muted);
+    font-size: 0.92rem;
+  }
+
+  .more {
+    margin-top: auto;
+    color: var(--blue);
+    font-weight: 700;
+    font-size: 0.9rem;
+  }
+
+  .more span {
+    display: inline-block;
+    transition: transform 0.3s var(--ease);
+  }
+
+  .card:hover .more span {
+    transform: translateX(4px);
+  }
+
+  .cta-wrap {
+    padding-top: 0;
+    background: var(--surface);
+  }
+
+  @media (max-width: 900px) {
+    .featured {
+      grid-template-columns: 1fr;
+    }
+    .featured-media {
+      aspect-ratio: 16 / 10;
+    }
+  }
+
+  @media (max-width: 680px) {
+    .grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
