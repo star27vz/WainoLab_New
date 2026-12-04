@@ -22,8 +22,3 @@ src/components/            Header y Footer
 src/pages/                 index, team (Miembros), servicios, blog
 ```
 
-## Añadir la foto de un miembro
-
-1. Copia la foto en `src/assets/images/`.
-2. En `src/pages/team.astro`, impórtala (`import ana from "../assets/images/ana.jpg";`).
-3. Asígnala en el campo `image` del miembro. Si `image` es `null` se muestran sus iniciales.
